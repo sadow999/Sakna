@@ -21,6 +21,7 @@ function showPage(id) {
 
   // Close mobile menu
   document.getElementById('main-nav').classList.remove('menu-open');
+  document.getElementById('mobile-toggle').setAttribute('aria-expanded','false');
 
   // Trigger bar animation if research page
   if (id === 'research') {
@@ -38,7 +39,8 @@ function showPage(id) {
 
 // ===== MOBILE MENU =====
 function toggleMenu() {
-  document.getElementById('main-nav').classList.toggle('menu-open');
+  const open = document.getElementById('main-nav').classList.toggle('menu-open');
+  document.getElementById('mobile-toggle').setAttribute('aria-expanded', String(open));
 }
 
 // ===== NAV DROPDOWN =====
